@@ -26,20 +26,22 @@ export const links: Route.LinksFunction = () => [
 ];
 
 export async function loader() {
-  const address = process.env.ADDRESS
-  const gmapsKey = process.env.GMAPS_KEY
-  const files = await getContentFolder(`/years`)
-  const years = files.map((f) => {
-    const { title, date } = f.frontmatter
-    return {
-      title,
-      date,
-      body: f.body,
-      year: parseInt(f.filename)
-    }
-  }).sort((a, b) => b.year - a.year)
+  const address = process.env.ADDRESS;
+  const gmapsKey = process.env.GMAPS_KEY;
+  const files = await getContentFolder(`/years`);
+  const years = files
+    .map((f) => {
+      const { title, date } = f.frontmatter;
+      return {
+        title,
+        date,
+        body: f.body,
+        year: parseInt(f.filename),
+      };
+    })
+    .sort((a, b) => b.year - a.year);
 
-  return { years, gmapsKey, address }
+  return { years, gmapsKey, address };
 }
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -51,7 +53,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Meta />
         <Links />
       </head>
-      <body>
+      <body className="bg-gradient-to-t from-orange-400 via-amber-300 to bg-yellow-700">
         {children}
         <ScrollRestoration />
         <Scripts />

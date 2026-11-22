@@ -3,10 +3,6 @@
 @tailwind utilities;
 
 html {
-  background-image: url('/images/bg.png');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
   height: 100%;
   overflow: hidden;
   /* font-family: Oswald, sans-serif; */

@@ -26,15 +26,15 @@ export const loader = async ({ params }: LoaderFunctionArgs) => {
 function Talks({ talks, formUrl }: { talks: Talk[]; formUrl?: string }) {
   return (
     <section>
-      <h2 className="text-2xl font-bold text-center mb-4">- Agenda -</h2>
+      <h2 className="text-2xl font-medium text-center mb-2">- Agenda -</h2>
       {formUrl ? (
-        <p className="mx-auto mb-6 text-center">
+        <p className="mx-auto mb-8 text-center">
           Usa{" "}
           <a
             href={formUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="underline text-blue-600"
+            className="text-sky-600"
           >
             este formulario
           </a>{" "}
@@ -49,7 +49,9 @@ function Talks({ talks, formUrl }: { talks: Talk[]; formUrl?: string }) {
           ))}
         </ul>
       ) : (
-        <p className="text-center py-3">No hay charlas todavia</p>
+        <p className="text-center py-3 italic text-gray-500">
+          Las charlas serán reveladas muy pronto...
+        </p>
       )}
     </section>
   );
