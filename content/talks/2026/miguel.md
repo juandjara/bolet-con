@@ -2,7 +2,7 @@
 speaker_name: Miguel, Apóstol de los dados
 speaker_img:
 title: "Rol, entropía y como armonizar las tiradas"
-order: 6
+order: 7
 duration: 30
 ---
 
